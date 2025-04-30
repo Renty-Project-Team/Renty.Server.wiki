@@ -11,7 +11,7 @@ erDiagram
     string provider "소셜 로그인 제공자"
     string status "계정 상태"
     string name "이름"
-    string nickname "닉네임"
+    string user_name "닉네임"
     string account_number "계좌번호"
     string phone_number "전화번호"
     float manner_score "매너 점수"
@@ -52,29 +52,33 @@ erDiagram
     string name "카테고리 이름"
   }
     
-  chat_rooms }o..o| users : "buyer or seller"
   chat_rooms }o..|| items : "talk"  
   chat_rooms {
     int id PK
     int item_id FK "아이템 id"
-    uuid seller_id FK "대여자 id"
-    uuid buyer_id FK "차용인 id"
     int last_message_id FK "마지막 채팅 id"    
     int chat_count "메세지 수"
-    int seller_unread_count "대여자가 안읽은 메세지 수"
-    int buyer_unread_count "차용인이 안읽은 메세지 수"
     datetime created_at "채팅방 생성 시간"
     datetime updated_at "마지막 활동 시간"
-    datetiem deleted_at "채팅방이 삭제된 시간"
+    datetime deleted_at "채팅방이 삭제된 시간"
   }
+
+  chat_users }o..|| users : "chat join"
+  chat_users }|..|| chat_rooms : "in user"
+  chat_users {
+    int id PK
+    uuid user_id FK "유저 id"
+    int chat_room_id FK "채팅방 id"
+    datetime joined_at "채팅방 입장 시간"
+    datetime left_at "채팅방 나간 시간"
+  }
   
   chat_messages }o..|| chat_rooms : "messages"
-  chat_messages }o..|| users : "talk content"  
+  chat_messages }o..|| chat_users : "talk content"  
   chat_messages {
     int id PK
     int chat_room_id FK "채팅방 id"
-    uuid sender_id FK "보낸 유저 id"
-    uuid receiver_id FK "받은 유저 id"
+    int sender_id FK "보낸 유저 id"
     string content "내용"        
     string type "메세지 타입(글, 사진 등)"
     datetime read_at "읽은 시간"
