@@ -1,0 +1,133 @@
+```mermaid
+erDiagram
+  users {
+    uuid id PK
+    string email "이메일(아이디)"
+    string password_hash "비밀번호 암호화"
+    datetime created_at "계정 생성 시간"
+    datetime updated_at "계정 정보 수정 시간"
+    datetime last_login_at "마지막 로그인 시간"
+    datetirm deleted_at "탈퇴 시간"    
+    string provider "소셜 로그인 제공자"
+    string status "계정 상태"
+    string name "이름"
+    string nickname "닉네임"
+    string account_number "계좌번호"
+    string phone_number "전화번호"
+    float manner_score "매너 점수"
+    string profile_image_url "프로필 사진"
+    int total_income "총 수익금"                
+  }
+ 
+  items }o..|| users : "has"
+  items {
+    int id PK
+    uuid seller_user_id FK "대여자 id"
+    int price "단위 가격"
+    int security_deposit "보증금"
+    string price_unit "기간 단위"
+    string title "제목"
+    string description "내용"
+    int view_count "조회수"
+    int wish_count "찜 수"
+    int chat_count "채팅 수"
+    datetime created_at "등록 시간"    
+    datetime updated_at "수정 시간"
+    datatiem deleted_at "삭제 시간"    
+    string status "상태"
+  }
+  
+  item_images }o..|| items : "image"
+  item_images {
+    int id PK
+    int item_posts_id FK "게시글(아이템) id"
+    string image_url "이미지 경로"
+    int display_order "이미지 순서"
+    datetime uploaded_at "업로드 시간"     
+  }
+ 
+  categorys }|..o{ items : ""
+  categorys {
+    int id PK
+    string name "카테고리 이름"
+  }
+    
+  chat_rooms }o..o| users : "buyer or seller"
+  chat_rooms }o..|| items : "talk"  
+  chat_rooms {
+    int id PK
+    int item_id FK "아이템 id"
+    uuid seller_id FK "대여자 id"
+    uuid buyer_id FK "차용인 id"
+    int last_message_id FK "마지막 채팅 id"    
+    int chat_count "메세지 수"
+    int seller_unread_count "대여자가 안읽은 메세지 수"
+    int buyer_unread_count "차용인이 안읽은 메세지 수"
+    datetime created_at "채팅방 생성 시간"
+    datetime updated_at "마지막 활동 시간"
+    datetiem deleted_at "채팅방이 삭제된 시간"
+  }
+  
+  chat_messages }o..|| chat_rooms : "messages"
+  chat_messages }o..|| users : "talk content"  
+  chat_messages {
+    int id PK
+    int chat_room_id FK "채팅방 id"
+    uuid sender_id FK "보낸 유저 id"
+    uuid receiver_id FK "받은 유저 id"
+    string content "내용"        
+    string type "메세지 타입(글, 사진 등)"
+    datetime read_at "읽은 시간"
+    datetime created_at "전송 시간"
+    
+  }
+
+  
+  trade_offers }o..|| items : "trade offers"
+  trade_offers }o..|| users : "buyer"
+  trade_offers {
+    int id PK
+    int item_id FK "아이템 id"
+    uuid buyer_id FK "차용인 id"
+    int price "단위 가격"
+    int security_deposit "보증금"
+    string unit_of_time "기간 단위"
+    datetime borrow_start_at "빌리는 시간"
+    datetime return_at "반납 시간"
+    datetime created_at "생성 시간"
+    datetime updated_at "수정 시간"
+    datetime accepted_at "수락 시간"
+    datetime canceled_at "거절 시간"    
+    string status "상태"
+  }    
+  
+  transactions }o..|| items : ""
+  transactions }o..|| users : "buyer"  
+  transactions {
+    int id PK
+    int item_id FK "아이템 id"
+    uuid buyer_id FK "차용인 id"
+    int final_price "최종 거래 가격"
+    int final_security_deposit "확정된 보증금"
+    datetime borrowed_at "빌린 시간"
+    datetime return_at "반납 시간"
+    string status "상태"
+  }
+ 
+  wishlists }o..|| users : "save"
+  wishlists }o..|| items : ""   
+  wishlists {
+    int id PK
+    uuid user_id FK "유저 id"
+    int item_id FK "아이템 id"
+    datetime created_at "추가한 시간"
+  }   
+ 
+  reviews {
+  
+  }
+  
+  notifications {
+  
+  }   
+```
