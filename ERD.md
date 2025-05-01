@@ -63,9 +63,9 @@ erDiagram
     datetime deleted_at "채팅방이 삭제된 시간"
   }
 
-  chat_users }o..|| users : "chat join"
-  chat_users }|..|| chat_rooms : "in user"
-  chat_users {
+  chat_players }o..|| users : "chat join"
+  chat_players }|..|| chat_rooms : "in user"
+  chat_players {
     int id PK
     uuid user_id FK "유저 id"
     int chat_room_id FK "채팅방 id"
@@ -74,7 +74,7 @@ erDiagram
   }
   
   chat_messages }o..|| chat_rooms : "messages"
-  chat_messages }o..|| chat_users : "talk content"  
+  chat_messages }o..|| chat_players : "talk content"  
   chat_messages {
     int id PK
     int chat_room_id FK "채팅방 id"
