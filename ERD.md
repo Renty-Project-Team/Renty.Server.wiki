@@ -63,18 +63,19 @@ erDiagram
     datetime deleted_at "채팅방이 삭제된 시간"
   }
 
-  chat_players }o..|| users : "chat join"
-  chat_players }|..|| chat_rooms : "in user"
-  chat_players {
+  chat_users }o..|| users : "chat join"
+  chat_users }|..|| chat_rooms : "in user"
+  chat_users {
     int id PK
     uuid user_id FK "유저 id"
     int chat_room_id FK "채팅방 id"
     datetime joined_at "채팅방 입장 시간"
     datetime left_at "채팅방 나간 시간"
+    datetime last_read_at "마지막으로 채팅을 읽은 시간"
   }
   
   chat_messages }o..|| chat_rooms : "messages"
-  chat_messages }o..|| chat_players : "talk content"  
+  chat_messages }o..|| chat_users : "talk content"  
   chat_messages {
     int id PK
     int chat_room_id FK "채팅방 id"
@@ -95,7 +96,7 @@ erDiagram
     uuid buyer_id FK "차용인 id"
     int price "단위 가격"
     int security_deposit "보증금"
-    string unit_of_time "기간 단위"
+    string price_unit "기간 단위"
     datetime borrow_start_at "빌리는 시간"
     datetime return_at "반납 시간"
     datetime created_at "생성 시간"
