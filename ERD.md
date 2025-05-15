@@ -82,7 +82,6 @@ erDiagram
     int sender_id FK "보낸 유저 id"
     string content "내용"        
     string type "메세지 타입(글, 사진 등)"
-    datetime read_at "읽은 시간"
     datetime created_at "전송 시간"
     
   }
