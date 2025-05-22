@@ -44,12 +44,24 @@ erDiagram
     string title "제목"
     string description "내용"
     int view_count "조회수"
-    int chat_count "채팅 수"
     datetime created_at "등록 시간"    
     datetime updated_at "수정 시간"
     datatiem deleted_at "삭제 시간"    
     string status "상태"
   }
+
+  buyer_post_comments }o..|| users : ""
+  buyer_post_comments }o..|| buyer_posts : ""
+  buyer_post_comments }o..|| items : ""
+  buyer_post_comments {
+    int id PK
+    uuid user_id FK "유저 id"
+    int item_id FK "제안 아이템 id"
+    int buyer_posts_id FK "댓글 포스트 id"
+    string context "내용"
+    datetime created_at "등록 시간"
+    datetime updated_at "수정 시간"
+  }
   
   item_images }o..|| items : "image"
   item_images {
