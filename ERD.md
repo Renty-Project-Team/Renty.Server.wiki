@@ -36,6 +36,20 @@ erDiagram
     datatiem deleted_at "삭제 시간"    
     string status "상태"
   }
+  
+  buyer_posts }o..|| users : ""
+  buyer_posts {
+    int id PK
+    uuid buyer_user_id FK "차용인 id"
+    string title "제목"
+    string description "내용"
+    int view_count "조회수"
+    int chat_count "채팅 수"
+    datetime created_at "등록 시간"    
+    datetime updated_at "수정 시간"
+    datatiem deleted_at "삭제 시간"    
+    string status "상태"
+  }
   
   item_images }o..|| items : "image"
   item_images {
