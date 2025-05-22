@@ -153,11 +153,24 @@ erDiagram
     datetime created_at "추가한 시간"
   }   
  
+  reviews }o..|| users : "내가 작성한 리뷰"
+  reviews }o..|| users : "나에게 작성된 리뷰"
+  reviews }o..|| items : ""
   reviews {
-  
+    int id PK
+    uuid seller_id FK "판매자 id"
+    uuid buyer_id FK "구매자 id"
+    int item_id FK "아이템 id"
+    float satisfaction "만족도 (5/5)"
+    string content "리뷰 내용"
   }
-  
-  notifications {
-  
-  }   
+
+  review_images }o..|| reviews : ""
+  review_images {
+    int id PK
+    int review_id FK "리뷰 id"
+    string image_url "이미지 경로"
+    int display_order "이미지 순서"
+    datetime uploaded_at "업로드 시간"
+  }  
 ```
