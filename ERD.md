@@ -162,7 +162,10 @@ erDiagram
     uuid buyer_id FK "구매자 id"
     int item_id FK "아이템 id"
     float satisfaction "만족도 (5/5)"
+    enum seller_evaluation "평가 (good, bad, none)" 
     string content "리뷰 내용"
+    datetime created_at "작성 시간"
+    datetime updated_at "수정 시간"
   }
 
   review_images }o..|| reviews : ""
