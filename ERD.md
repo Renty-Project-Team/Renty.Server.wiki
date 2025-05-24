@@ -38,6 +38,7 @@ erDiagram
   }
   
   buyer_posts }o..|| users : ""
+  buyer_posts }o..|| categorys : ""
   buyer_posts {
     int id PK
     uuid buyer_user_id FK "차용인 id"
@@ -57,13 +58,22 @@ erDiagram
     int id PK
     uuid user_id FK "유저 id"
     int item_id FK "제안 아이템 id"
-    int buyer_posts_id FK "댓글 포스트 id"
+    int buyer_posts_id FK "포스트 id"
     string context "내용"
     datetime created_at "등록 시간"
     datetime updated_at "수정 시간"
   }
+
+  buyer_post_images }o..|| buyer_posts : "사진"
+  buyer_post_images {
+    int id PK
+    int buyer_posts_id FK "포스트 id"
+    string image_url "이미지 경로"
+    int display_order "이미지 순서"
+    datetime uploaded_at "업로드 시간"
+  }
   
-  item_images }o..|| items : "image"
+  item_images }|..|| items : "image"
   item_images {
     int id PK
     int item_posts_id FK "게시글(아이템) id"
