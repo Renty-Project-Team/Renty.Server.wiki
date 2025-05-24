@@ -53,7 +53,7 @@ erDiagram
 
   buyer_post_comments }o..|| users : ""
   buyer_post_comments }o..|| buyer_posts : ""
-  buyer_post_comments }o..|| items : ""
+  buyer_post_comments }o..o| items : ""
   buyer_post_comments {
     int id PK
     uuid user_id FK "유저 id"
